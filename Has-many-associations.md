@@ -1,24 +1,26 @@
 Has-many associations are defined in this way:
 
-`class Note extends \phersistent\Phersistent {`
+```
+class Note extends \phersistent\Phersistent {
 
-  `public $date_created = self::DATETIME;`
-  `public $note = self::TEXT;`
-  `public $notes = array(\phersistent\PhSet::class, Note::class);`
+  public $date_created = self::DATETIME;
+  public $note = self::TEXT;
+  public $notes = array(\phersistent\PhSet::class, Note::class);
 
-  `public $table = 'note';`
+  public $table = 'note';
 
-  `function init()`
-  `{`
-    `return array(`
-      `'date_created' => date('Y-m-d H:i:s')`
-    `);`
-  `}`
+  function init()
+  {
+    return array(
+      'date_created' => date('Y-m-d H:i:s')
+    );
+  }
 
-  `function notes_equality($a, $b) {`
-    `return $a->get_note() == $b->get_note();`
-  `}`
-`}`
+  function notes_equality($a, $b) {
+    return $a->get_note() == $b->get_note();
+  }
+}
+```
 
 
 The $notes attribute is a has-many declaration from Note to Note (association to self or loop association). The destination type is defined by the second element in the array, that is Note::class. The first element in the array is the class of the has-many container, and that could be one of:
